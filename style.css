@@ -1,0 +1,329 @@
+/* --- 1. PASTELNA PALETA I OSNOVA --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #fbf7f0; /* Nežna bež pozadina */
+    color: #4a3f35;
+    line-height: 1.6;
+    padding-top: 70px;
+    overflow-x: hidden;
+}
+
+/* --- 2. NAVIGATION --- */
+.glavni-meni {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    padding: 10px 30px;
+    border-radius: 50px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    z-index: 1000;
+}
+
+.glavni-meni ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.glavni-meni a {
+    font-weight: 600;
+    color: #4a3f35;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.glavni-meni a:hover {
+    color: #ffb5a7;
+}
+
+/* --- 3. O MENI KOMPLETNA SEKCIJA (KOMPAKTNA SA KREM SLOJEM) --- */
+.uvod-o-meni {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 30px 20px; /* Plići padding da sekcija ne bude prevelika */
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 20px;
+    position: relative;
+    border-radius: 30px;
+    min-height: 400px;
+    align-items: center;
+    
+    /* 🖼️ OVDE UPIŠI TAČAN NAZIV SVOJE SLIKE SA LISTE IZ VS CODE-A */
+    background-image: linear-gradient(rgba(251, 247, 240, 0.78), rgba(251, 247, 240, 0.78)), url('IMG_2075.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Leva strana: Uvodni tekst */
+.o-meni-levo {
+    grid-column: 1;
+    background: rgba(251, 247, 240, 0.85); 
+    padding: 25px;
+    border-radius: 25px;
+}
+
+.uvod-o-meni h1 {
+    font-size: 2rem;
+    color: #332921;
+    margin-bottom: 15px;
+}
+
+.uvod-tekst {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #ffb5a7;
+    margin-bottom: 8px;
+}
+
+.procitaj-vise-o-meni {
+    margin: 15px 0;
+}
+
+.dugme-skriveni-detalji-o-meni {
+    background: #ffb5a7;
+    color: white;
+    padding: 8px 18px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.skriveni-okvir {
+    background: white;
+    padding: 15px;
+    border-radius: 20px;
+    margin-top: 10px;
+}
+
+.lista-izazova {
+    margin-top: 10px;
+    list-style-type: none;
+}
+
+.lista-izazova li {
+    margin-bottom: 5px;
+    padding-left: 15px;
+    position: relative;
+}
+
+.lista-izazova li::before {
+    content: "•";
+    color: #ffb5a7;
+    position: absolute;
+    left: 0;
+}
+
+/* NOVI KRUG ZA BRZO ZAKAZIVANJE - DESNA STRANA */
+.brzi-krug-zakazivanje {
+    grid-column: 2;
+    justify-self: center;
+    align-self: center;
+    width: 170px;
+    height: 170px;
+    background: linear-gradient(135deg, #fcd5ce 0%, #ffb5a7 100%);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    box-shadow: 0 10px 25px rgba(253, 213, 206, 0.4);
+    transition: transform 0.3s;
+    animation: plutanje 3s ease-in-out infinite;
+}
+
+.brzi-krug-zakazivanje:hover {
+    transform: scale(1.08);
+}
+
+.brzi-krug-zakazivanje span {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.brzi-krug-zakazivanje strong {
+    font-size: 0.9rem;
+    color: #332921;
+    line-height: 1.2;
+}
+
+/* Desna strana: Moja misija podignuta gore */
+.o-meni-desno-misija {
+    grid-column: 2;
+    margin-top: 0px; 
+}
+
+.zakljucak {
+    background-color: rgba(254, 250, 224, 0.9); 
+    padding: 25px;
+    border-radius: 40px 15px 40px 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+}
+
+.o-meni-podrska-poruka {
+    grid-column: 1 / span 2; 
+    margin-top: 15px;
+}
+
+.zakazi-termin {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 12px;
+    border-radius: 20px;
+    text-align: center;
+    border: 2px dashed #ffb5a7;
+    font-size: 1rem;
+}
+
+/* --- REKLAMA ZAGLAVLJE --- */
+.glavno-zaglavlje {
+    text-align: center;
+    padding: 30px 20px 15px 20px;
+}
+
+.glavno-zaglavlje h1 {
+    font-size: 2rem;
+    color: #332921;
+}
+
+.podnaslov {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #ffb5a7;
+    margin: 3px 0;
+}
+
+/* --- PONUDE (PASTELNE KARTICE) --- */
+.ponuda-sekcija {
+    max-width: 1000px;
+    margin: 10px auto 30px auto;
+    padding: 0 20px;
+}
+
+.ponuda-izbor {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+.kartica {
+    flex: 1;
+    min-width: 260px;
+    max-width: 310px;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+    transition: transform 0.3s;
+}
+
+.kartica-zuta {
+    background-color: #fefae0; /* Pastelno žuta */
+    border-radius: 40px 15px 40px 15px;
+    transform: rotate(-1deg);
+}
+
+.kartica-roze {
+    background-color: #fcd5ce; /* Pastelno roze */
+    border-radius: 15px 40px 15px 40px;
+    transform: translateY(-5px);
+}
+
+.kartica-zelena {
+    background-color: #e8f5e9; /* Pastelno zelena */
+    border-radius: 30px 30px 50px 15px;
+    transform: rotate(1deg);
+}
+
+.kartica:hover {
+    transform: scale(1.05) translateY(-5px) !important;
+}
+
+.kartica h3 { font-size: 1.15rem; margin-bottom: 10px; }
+.kartica p { font-size: 0.88rem; margin-bottom: 15px; }
+
+.dugme-akcija {
+    background-color: #4a3f35;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+/* --- OKRUGLI UTISCI KLIJENATA --- */
+.utisci-sekcija {
+    margin: 50px auto;
+    max-width: 800px;
+    text-align: center;
+}
+
+.utisci-sekcija h2 { margin-bottom: 25px; }
+
+.utisci-traka {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.utisak-okrugli {
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.04);
+}
+
+.utisak-1 { background-color: #fcd5ce; transform: translateY(10px); }
+.utisak-2 { background-color: #fefae0; transform: translateY(-10px); }
+.tekst-utiska { font-style: italic; font-size: 0.82rem; margin-bottom: 8px; }
+.autor-utiska { font-weight: bold; font-size: 0.78rem; }
+
+/* --- FOOTER --- */
+.glavni-footer {
+    background-color: #332921;
+    color: #fbf7f0;
+    text-align: center;
+    padding: 40px 20px;
+    border-radius: 40px 40px 0 0;
+}
+
+.glavni-footer h3 { color: white; margin-bottom: 10px; }
+.glavni-footer a { color: #fcd5ce; text-decoration: underline; }
+
+/* ANIMACIJA ZA PLUTANJE KRUGA */
+@keyframes plutanje {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* RESPONSIVE ZA MOBILNE UREĐAJE */
+@media (max-width: 768px) {
+    .uvod-o-meni { grid-template-columns: 1fr; }
+    .o-meni-levo, .o-meni-desno-misija, .brzi-krug-zakazivanje { grid-column: 1; margin-top: 10px; }
+    .brzi-krug-zakazivanje { order: -1; } 
+}
